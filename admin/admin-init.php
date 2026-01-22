@@ -63,6 +63,7 @@ function egr_render_plugin_settings_page()
                <button class="nav-link" id="nav-proslipseis-tab" data-bs-toggle="tab" data-bs-target="#nav-proslipseis" type="button" role="tab" aria-controls="nav-proslipseis" aria-selected="false">Προσλήψεις</button>
                <button class="nav-link" id="nav-koimitiria-tab" data-bs-toggle="tab" data-bs-target="#nav-koimitiria" type="button" role="tab" aria-controls="nav-koimitiria" aria-selected="false">Κοιμητήρια</button>
                <button class="nav-link" id="nav-ydrefsi-tab" data-bs-toggle="tab" data-bs-target="#nav-ydrefsi" type="button" role="tab" aria-controls="nav-ydrefsi" aria-selected="false">Ύδρευση</button>
+               <button class="nav-link" id="nav-synedriaseis-tab" data-bs-toggle="tab" data-bs-target="#nav-synedriaseis" type="button" role="tab" aria-controls="nav-synedriaseis" aria-selected="false">Συνεδρίασεις Συλλογικών Οργάνων</button>
                <button class="nav-link" id="nav-extrasettings-tab" data-bs-toggle="tab" data-bs-target="#nav-extrasettings" type="button" role="tab" aria-controls="nav-extrasettings" aria-selected="false">Ρυθμίσεις Προσθέτου</button>
             </div>
          </nav>
@@ -1488,6 +1489,84 @@ function egr_plugin_setting_order_ydrefsi()
 }
 //END 
 
+
+//ΣΥΝΕΔΡΙΑΣΕΙΣ
+function egr_plugin_setting_issynedriaseis()
+{
+   $options = get_option('egr_webapps_plugin_options');
+   echo "<input id='egr_plugin_setting_issynedriaseis' name='egr_webapps_plugin_options[issynedriaseis]' type='checkbox' " . esc_attr(isset($options['issynedriaseis']) ? 'checked=checked' : '') . " />";
+}
+
+function egr_plugin_setting_synedriaseis_api()
+{
+   $options = get_option('egr_webapps_plugin_options');
+   echo "<input id='egr_plugin_setting_synedriaseis_api' name='egr_webapps_plugin_options[synedriaseis_api]' type='text' value='" . esc_attr(isset($options['synedriaseis_api']) ? $options['synedriaseis_api'] : '') . "' />";
+}
+
+function egr_plugin_setting_synedriaseis_afm_required()
+{
+   $options = get_option('egr_webapps_plugin_options');
+   echo "<input id='egr_plugin_setting_synedriaseis_afm_required' name='egr_webapps_plugin_options[synedriaseis_afm_required]' type='checkbox' " . esc_attr(isset($options['synedriaseis_afm_required']) ? 'checked=checked' : '') . " />";
+}
+
+function egr_plugin_setting_synedriaseis_tab_title()
+{
+   $options = get_option('egr_webapps_plugin_options');
+   echo "<input id='egr_plugin_setting_synedriaseis_tab_title' name='egr_webapps_plugin_options[synedriaseis_tab_title]' type='text' value='" . esc_attr(isset($options['synedriaseis_tab_title']) ? $options['synedriaseis_tab_title'] : '') . "' />";
+}
+
+function egr_plugin_setting_synedriaseis_tab_title_en()
+{
+   $options = get_option('egr_webapps_plugin_options');
+   echo "<input id='egr_plugin_setting_synedriaseis_tab_title_en' name='egr_webapps_plugin_options[synedriaseis_tab_title_en]' type='text' value='" . esc_attr(isset($options['synedriaseis_tab_title_en']) ? $options['synedriaseis_tab_title_en'] : '') . "' />";
+}
+
+function egr_plugin_setting_synedriaseis_description()
+{
+   $options = get_option('egr_webapps_plugin_options'); ?>
+
+   <div class="editor-wrapper egr_plugin_setting_synedriaseis_description_editor">
+      <?php echo "<input type='hidden' id='egr_plugin_setting_synedriaseis_description' name='egr_webapps_plugin_options[synedriaseis_description]' value='" . esc_attr(isset($options['synedriaseis_description']) ? $options['synedriaseis_description'] : '') . "' />"; ?>
+      <div id="egr_plugin_setting_synedriaseis_description_editor" class="editor"></div>
+   </div>
+<?php }
+
+function egr_plugin_setting_synedriaseis_description_en()
+{
+   $options = get_option('egr_webapps_plugin_options'); ?>
+
+   <div class="editor-wrapper egr_plugin_setting_synedriaseis_description_en_editor">
+      <?php echo "<input type='hidden' id='egr_plugin_setting_synedriaseis_description_en' name='egr_webapps_plugin_options[synedriaseis_description_en]' value='" . esc_attr(isset($options['synedriaseis_description_en']) ? $options['synedriaseis_description_en'] : '') . "' />"; ?>
+      <div id="egr_plugin_setting_synedriaseis_description_en_editor" class="editor"></div>
+   </div>
+<?php }
+
+function egr_plugin_setting_synedriaseis_tab_info()
+{
+   $options = get_option('egr_webapps_plugin_options'); ?>
+
+   <div class="editor-wrapper egr_plugin_setting_synedriaseis_tab_info_editor">
+      <?php echo "<input type='hidden' id='egr_plugin_setting_synedriaseis_tab_info' name='egr_webapps_plugin_options[synedriaseis_tab_info]' value='" . esc_attr(isset($options['synedriaseis_tab_info']) ? $options['synedriaseis_tab_info'] : '') . "' />"; ?>
+      <div id="egr_plugin_setting_synedriaseis_tab_info_editor" class="editor"></div>
+   </div>
+<?php }
+
+function egr_plugin_setting_synedriaseis_tab_info_en()
+{
+   $options = get_option('egr_webapps_plugin_options'); ?>
+
+   <div class="editor-wrapper egr_plugin_setting_synedriaseis_tab_info_en_editor">
+      <?php echo "<input type='hidden' id='egr_plugin_setting_synedriaseis_tab_info_en' name='egr_webapps_plugin_options[synedriaseis_tab_info_en]' value='" . esc_attr(isset($options['synedriaseis_tab_info_en']) ? $options['synedriaseis_tab_info_en'] : '') . "' />"; ?>
+      <div id="egr_plugin_setting_synedriaseis_tab_info_en_editor" class="editor"></div>
+   </div>
+<?php }
+
+function egr_plugin_setting_order_synedriaseis()
+{
+   $options = get_option('egr_webapps_plugin_options');
+   echo "<input id='egr_plugin_setting_order_synedriaseis' name='egr_webapps_plugin_options[order_synedriaseis]' type='text' value='" . esc_attr(isset($options['order_synedriaseis']) ? $options['order_synedriaseis'] : 60) . "' />";
+}
+//END 
 
 
 function egr_plugin_setting_shortcode()
