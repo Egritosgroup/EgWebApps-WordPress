@@ -271,11 +271,18 @@ function setAppsSettings($options, $pluginFolderName)
       'order_synedriaseis' => $options['order_synedriaseis'] ? $options['order_synedriaseis'] : 110,
 
 
-      'is_notifications_enabled' => false,
-      'notifications_api' => '',
+      'is_notifications_enabled' => isset($options['isnotifications']) && $options['isnotifications'] == 'on' ? true : false,
+      'notifications_api' => $options['notifications_api'] ? $options['notifications_api'] : '',
+      'notifications_afm_required' => (isset($options['notifications_afm_required']) && $options['notifications_afm_required'] == 'on') || !isset($options['notifications_afm_required'])
+         ? true
+         : false,
       'notifications_tab_title' => $options['notifications_tab_title'] ? htmlspecialchars($options['notifications_tab_title']) : 'Ειδοποιήσεις',
       'notifications_tab_title_en' => $options['notifications_tab_title_en'] ? htmlspecialchars($options['notifications_tab_title_en']) : 'Notifications',
-      'order_notifications' => 80
+      'notifications_description' => $options['notifications_description'] ? htmlspecialchars($options['notifications_description']) : 'Ειδοποιήσεις προς τους πολίτες.',
+      'notifications_description_en' => $options['notifications_description_en'] ? htmlspecialchars($options['notifications_description_en']) : '',
+      'notifications_tab_info' => $options['notifications_tab_info'] ? htmlspecialchars($options['notifications_tab_info']) : '',
+      'notifications_tab_info_en' => $options['notifications_tab_info_en'] ? htmlspecialchars($options['notifications_tab_info_en']) : '',
+      'order_notifications' => $options['order_notifications'] ? $options['order_notifications'] : 80
    );
 
    return json_encode($settingsArray);
