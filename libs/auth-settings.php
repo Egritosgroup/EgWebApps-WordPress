@@ -271,11 +271,11 @@ function setAppsSettings($options, $pluginFolderName)
       'order_synedriaseis' => $options['order_synedriaseis'] ? $options['order_synedriaseis'] : 110,
 
 
-      /* 'is_notifications_enabled' => false,
+      'is_notifications_enabled' => false,
       'notifications_api' => '',
       'notifications_tab_title' => $options['notifications_tab_title'] ? htmlspecialchars($options['notifications_tab_title']) : 'Ειδοποιήσεις',
       'notifications_tab_title_en' => $options['notifications_tab_title_en'] ? htmlspecialchars($options['notifications_tab_title_en']) : 'Notifications',
-      'order_notifications' => 80 */
+      'order_notifications' => 80
    );
 
    return json_encode($settingsArray);
