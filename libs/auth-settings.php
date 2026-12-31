@@ -1,4 +1,5 @@
-<?php add_action('parse_request', 'egwebapps_settings_url_handler');
+<?php defined('ABSPATH') || exit;
+add_action('parse_request', 'egwebapps_settings_url_handler');
 
 function egwebapps_settings_url_handler()
 {

@@ -1,28 +1,9 @@
-<?php function egr_add_settings_page()
+<?php defined('ABSPATH') || exit;
+function egr_add_settings_page()
 {
    add_options_page('Ρυθμίσεις Ηλεκτρονικών Εφαρμογών', 'Ρυθμίσεις Ηλεκτρονικών Εφαρμογών', 'manage_options', 'egwebapps', 'egr_render_plugin_settings_page');
 }
 add_action('admin_menu', 'egr_add_settings_page');
-
-add_action('wp_ajax_nopriv_do_update_egwebapps_file', 'update_egwebapps_file');
-add_action('wp_ajax_do_update_egwebapps_file', 'update_egwebapps_file');
-
-function update_egwebapps_file()
-{
-   $newContent = $_REQUEST["egwebapps_file_content"];
-   $newContent = stripcslashes($newContent);
-   $file = explode('admin', plugin_dir_path(__FILE__))[0] . 'front/page-egwebapps.php';
-
-   if (isset($newContent) && strlen($newContent) > 0) {
-      echo file_put_contents($file, $newContent);
-   } else {
-      $default_content = '<?php get_header(); ?>
-        <?php require_once("view-egwebapps.php"); ?>
-        <?php get_footer(); ?>';
-
-      echo file_put_contents($file, $default_content);
-   }
-}
 
 add_action('admin_enqueue_scripts', 'custom_scripts');
 
@@ -327,7 +308,6 @@ function egr_register_settings()
    add_settings_field('egr_plugin_setting_jquery_check', 'Ενεργοποίηση JQuery', 'egr_plugin_setting_jquery_check', 'egr_extrasettings_plugin', 'extra_plugin_options');
    add_settings_field('egr_plugin_setting_extra_css', 'Έξτρα Κανόνες CSS', 'egr_plugin_setting_extra_css', 'egr_extrasettings_plugin', 'extra_plugin_options');
    add_settings_field('egr_plugin_setting_extra_css_path', 'Path υπάρχοντος CSS αρχείου', 'egr_plugin_setting_extra_css_path', 'egr_extrasettings_plugin', 'extra_plugin_options');
-   add_settings_field('egr_plugin_setting_extra_change_egwebapps', 'Αλλαγή αρχείου egwebapps', 'egr_plugin_setting_extra_change_egwebapps', 'egr_extrasettings_plugin', 'extra_plugin_options');
 }
 add_action('admin_init', 'egr_register_settings');
 
@@ -1699,9 +1679,4 @@ function egr_plugin_setting_extra_html_footer()
    echo "<textarea id='egr_plugin_setting_extra_html_footer' name='egr_webapps_plugin_options[html_footer]'>" . esc_attr(isset($options['html_footer']) ? $options['html_footer'] : '') . "</textarea>";
 }
 
-function egr_plugin_setting_extra_change_egwebapps()
-{
-   $options = get_option('egr_webapps_plugin_options');
-   echo "<textarea id='egr_plugin_setting_extra_change_egwebapps' name='egr_webapps_plugin_options[change_egwebapps]'>" . esc_attr(isset($options['change_egwebapps']) ? $options['change_egwebapps'] : '') . "</textarea>";
-   echo '</br><b>Για να επιστρέψει το αρχείο page-egwebapps.php στην default του κατάσταση αφήστε αυτό το πεδίο κενό.</b>';
-} ?>
+?>

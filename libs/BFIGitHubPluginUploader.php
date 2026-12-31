@@ -1,4 +1,5 @@
-<?php
+<?php defined('ABSPATH') || exit;
+
 
 class BFIGitHubPluginUpdater {
 
@@ -286,7 +287,7 @@ class BFIGitHubPluginUpdater {
                     curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($body));
                     curl_setopt($ch, CURLOPT_HTTPHEADER, array("Content-Type: application/json"));
                     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-                    curl_setopt($ch,CURLOPT_SSL_VERIFYPEER, false);
+                    curl_setopt($ch,CURLOPT_SSL_VERIFYPEER, true);
                     $result = curl_exec($ch);
                     curl_close($ch);
                 }

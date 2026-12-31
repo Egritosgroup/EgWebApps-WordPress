@@ -44,24 +44,6 @@ jQuery(document).ready(function($) {
 
 			$('input#'+ inputId).val($('.'+ editorId +' .Editor-editor').html());
 		}
-
-		if($('#egr_plugin_setting_extra_change_egwebapps').length > 0) {
-			var newVal = $('#egr_plugin_setting_extra_change_egwebapps').val();
-			
-			$.post(baseUrl + "wp-admin/admin-ajax.php",
-			{
-				"action": "do_update_egwebapps_file",
-				"fn": "update_egwebapps_file",
-				"egwebapps_file_content" : newVal,
-				cache: false,
-				async: false
-			},
-			function(data) {
-				if (!$.trim(data) || data == undefined) {
-					return;
-				}
-			});
-		}
 	});
 });
 

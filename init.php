@@ -8,6 +8,8 @@
 * Author URI: https://egritosgroup.gr/
 **/ 
 
+defined('ABSPATH') || exit;
+
 global $egwebapps_version;
 $egwebapps_version = '17.2.47567';
 

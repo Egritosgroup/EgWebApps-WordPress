@@ -1,4 +1,5 @@
-<?php //show plugin template if theme template not found
+<?php defined('ABSPATH') || exit;
+//show plugin template if theme template not found
 $options = get_option('egr_webapps_plugin_options');
 
 if (isset($options['shortcode']) && $options['shortcode'] == 'on') {

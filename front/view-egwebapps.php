@@ -1,4 +1,5 @@
-<?php $egwebapps_version = $GLOBALS["egwebapps_version"];
+<?php defined('ABSPATH') || exit;
+$egwebapps_version = $GLOBALS["egwebapps_version"];
 $options = get_option('egr_webapps_plugin_options');
 ?>
 
