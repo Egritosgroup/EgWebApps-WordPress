@@ -3,7 +3,7 @@
 * Plugin Name: Ηλεκτρονικές Εφαρμογές - Έγκριτος Group
 * Plugin URI: 
 * Description: Ηλεκτρονικές Εφαρμογές - Έγκριτος Group
-* Version: 17.2.47567
+* Version: 17.2.64055
 * Author: EgritosGroup
 * Author URI: https://egritosgroup.gr/
 **/ 
@@ -11,7 +11,7 @@
 defined('ABSPATH') || exit;
 
 global $egwebapps_version;
-$egwebapps_version = '17.2.47567';
+$egwebapps_version = '17.2.64055';
 
 
 $GLOBALS['pluginFolderName'] = explode('/', trailingslashit(dirname(plugin_basename( __FILE__ ))));
