@@ -259,31 +259,31 @@ function setAppsSettings($options, $pluginFolderName)
       'order_ydrefsi' => $options['order_ydrefsi'] ? $options['order_ydrefsi'] : 120,
 
       'is_synedriaseis_enabled' => isset($options['issynedriaseis']) && $options['issynedriaseis'] == 'on' ? true : false,
-      'synedriaseis_api' => $options['synedriaseis_api'] ? $options['synedriaseis_api'] : '',
+      'synedriaseis_api' => !empty($options['synedriaseis_api']) ? $options['synedriaseis_api'] : '',
       'synedriaseis_afm_required' => (isset($options['synedriaseis_afm_required']) && $options['synedriaseis_afm_required'] == 'on') || !isset($options['synedriaseis_afm_required'])
          ? true
          : false,
-      'synedriaseis_tab_title' => $options['synedriaseis_tab_title'] ? htmlspecialchars($options['synedriaseis_tab_title']) : 'Αιτήσεις Κοιμητηρίων',
-      'synedriaseis_tab_title_en' => $options['synedriaseis_tab_title_en'] ? htmlspecialchars($options['synedriaseis_tab_title_en']) : 'Cemetery Space Applications',
-      'synedriaseis_description' => $options['synedriaseis_description'] ? htmlspecialchars($options['synedriaseis_description']) : 'Αιτήσεις Πολιτών προς το σύστημα κοιμητηρίων για χώρους.',
-      'synedriaseis_description_en' => $options['synedriaseis_description_en'] ? htmlspecialchars($options['synedriaseis_description_en']) : '',
-      'synedriaseis_tab_info' => $options['synedriaseis_tab_info'] ? htmlspecialchars($options['synedriaseis_tab_info']) : '',
-      'synedriaseis_tab_info_en' => $options['synedriaseis_tab_info_en'] ? htmlspecialchars($options['synedriaseis_tab_info_en']) : '',
-      'order_synedriaseis' => $options['order_synedriaseis'] ? $options['order_synedriaseis'] : 110,
+      'synedriaseis_tab_title' => !empty($options['synedriaseis_tab_title']) ? htmlspecialchars($options['synedriaseis_tab_title']) : 'Αιτήσεις Κοιμητηρίων',
+      'synedriaseis_tab_title_en' => !empty($options['synedriaseis_tab_title_en']) ? htmlspecialchars($options['synedriaseis_tab_title_en']) : 'Cemetery Space Applications',
+      'synedriaseis_description' => !empty($options['synedriaseis_description']) ? htmlspecialchars($options['synedriaseis_description']) : 'Αιτήσεις Πολιτών προς το σύστημα κοιμητηρίων για χώρους.',
+      'synedriaseis_description_en' => !empty($options['synedriaseis_description_en']) ? htmlspecialchars($options['synedriaseis_description_en']) : '',
+      'synedriaseis_tab_info' => !empty($options['synedriaseis_tab_info']) ? htmlspecialchars($options['synedriaseis_tab_info']) : '',
+      'synedriaseis_tab_info_en' => !empty($options['synedriaseis_tab_info_en']) ? htmlspecialchars($options['synedriaseis_tab_info_en']) : '',
+      'order_synedriaseis' => !empty($options['order_synedriaseis']) ? $options['order_synedriaseis'] : 110,
 
 
       'is_notifications_enabled' => isset($options['isnotifications']) && $options['isnotifications'] == 'on' ? true : false,
-      'notifications_api' => $options['notifications_api'] ? $options['notifications_api'] : '',
+      'notifications_api' => !empty($options['notifications_api']) ? $options['notifications_api'] : '',
       'notifications_afm_required' => (isset($options['notifications_afm_required']) && $options['notifications_afm_required'] == 'on') || !isset($options['notifications_afm_required'])
          ? true
          : false,
-      'notifications_tab_title' => $options['notifications_tab_title'] ? htmlspecialchars($options['notifications_tab_title']) : 'Ειδοποιήσεις',
-      'notifications_tab_title_en' => $options['notifications_tab_title_en'] ? htmlspecialchars($options['notifications_tab_title_en']) : 'Notifications',
-      'notifications_description' => $options['notifications_description'] ? htmlspecialchars($options['notifications_description']) : 'Ειδοποιήσεις προς τους πολίτες.',
-      'notifications_description_en' => $options['notifications_description_en'] ? htmlspecialchars($options['notifications_description_en']) : '',
-      'notifications_tab_info' => $options['notifications_tab_info'] ? htmlspecialchars($options['notifications_tab_info']) : '',
-      'notifications_tab_info_en' => $options['notifications_tab_info_en'] ? htmlspecialchars($options['notifications_tab_info_en']) : '',
-      'order_notifications' => $options['order_notifications'] ? $options['order_notifications'] : 80
+      'notifications_tab_title' => !empty($options['notifications_tab_title']) ? htmlspecialchars($options['notifications_tab_title']) : 'Ειδοποιήσεις',
+      'notifications_tab_title_en' => !empty($options['notifications_tab_title_en']) ? htmlspecialchars($options['notifications_tab_title_en']) : 'Notifications',
+      'notifications_description' => !empty($options['notifications_description']) ? htmlspecialchars($options['notifications_description']) : 'Ειδοποιήσεις προς τους πολίτες.',
+      'notifications_description_en' => !empty($options['notifications_description_en']) ? htmlspecialchars($options['notifications_description_en']) : '',
+      'notifications_tab_info' => !empty($options['notifications_tab_info']) ? htmlspecialchars($options['notifications_tab_info']) : '',
+      'notifications_tab_info_en' => !empty($options['notifications_tab_info_en']) ? htmlspecialchars($options['notifications_tab_info_en']) : '',
+      'order_notifications' => !empty($options['order_notifications']) ? $options['order_notifications'] : 80
    );
 
    return json_encode($settingsArray);
